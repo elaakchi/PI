@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.nexora.bank.controllers.VirementController"
+      stylesheets="@../css/Virement.css"
+      styleClass="nx-entity-container" spacing="24">
+
+    <!-- STAT CARDS -->
+    <HBox spacing="24" styleClass="nx-stats-row">
+        <VBox styleClass="nx-stat-card" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="nx-stat-card-icon, nx-stat-card-icon-teal">
+                    <SVGPath content="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14"/>
+                </StackPane>
+                <VBox spacing="4">
+                    <Label fx:id="lblNombreVirements" text="0" styleClass="nx-stat-card-value"/>
+                    <Label text="Virements Effectués" styleClass="nx-stat-card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="nx-stat-card" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="nx-stat-card-icon, nx-stat-card-icon-gold">
+                    <SVGPath content="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </StackPane>
+                <VBox spacing="4">
+                    <Label fx:id="lblMontantTotal" text="0.00 DT" styleClass="nx-stat-card-value"/>
+                    <Label text="Montant Total" styleClass="nx-stat-card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="nx-stat-card" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane styleClass="nx-stat-card-icon, nx-stat-card-icon-warning">
+                    <SVGPath content="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+                </StackPane>
+                <VBox spacing="4">
+                    <Label fx:id="lblVirementsEnAttente" text="0" styleClass="nx-stat-card-value"/>
+                    <Label text="Virements en Attente" styleClass="nx-stat-card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- MAIN CONTENT -->
+    <HBox spacing="24" VBox.vgrow="ALWAYS">
+        
+        <!-- FORM SECTION -->
+        <VBox styleClass="nx-card" prefWidth="420" spacing="0">
+            <HBox styleClass="nx-card-header" alignment="CENTER_LEFT" spacing="12">
+                <StackPane styleClass="nx-card-header-icon">
+                    <SVGPath content="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Virement" styleClass="nx-card-title"/>
+                    <Label text="Gérer les virements bancaires" styleClass="nx-card-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <ScrollPane styleClass="nx-form-scroll" fitToWidth="true" VBox.vgrow="ALWAYS">
+                <VBox styleClass="nx-card-body" spacing="16">
+                    
+                    <!-- ID Compte Destination -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Compte Destination" styleClass="nx-label, nx-label-required"/>
+                        <HBox styleClass="nx-input-wrapper">
+                            <SVGPath content="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" styleClass="nx-input-icon"/>
+                            <TextField fx:id="txtIdCompteDestination" promptText="Ex: CB-2024-002" styleClass="nx-input" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Montant -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Montant (DT)" styleClass="nx-label, nx-label-required"/>
+                        <HBox styleClass="nx-input-wrapper">
+                            <SVGPath content="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" styleClass="nx-input-icon"/>
+                            <TextField fx:id="txtMontant" promptText="Ex: 5000.00" styleClass="nx-input" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Type -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Type de Virement" styleClass="nx-label, nx-label-required"/>
+                        <ComboBox fx:id="cmbType" promptText="Sélectionner un type" styleClass="nx-select" maxWidth="Infinity">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Interne"/>
+                                    <String fx:value="Externe"/>
+                                    <String fx:value="International"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+
+                    <!-- Frais -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Frais (DT)" styleClass="nx-label"/>
+                        <HBox styleClass="nx-input-wrapper">
+                            <SVGPath content="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" styleClass="nx-input-icon"/>
+                            <TextField fx:id="txtFrais" promptText="Ex: 5.00" styleClass="nx-input" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Bénéficiaire Nom -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Nom du Bénéficiaire" styleClass="nx-label, nx-label-required"/>
+                        <HBox styleClass="nx-input-wrapper">
+                            <SVGPath content="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" styleClass="nx-input-icon"/>
+                            <TextField fx:id="txtBeneficiaireNom" promptText="Nom complet" styleClass="nx-input" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Bénéficiaire RIB -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="RIB Bénéficiaire" styleClass="nx-label, nx-label-required"/>
+                        <HBox styleClass="nx-input-wrapper">
+                            <SVGPath content="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3z" styleClass="nx-input-icon"/>
+                            <TextField fx:id="txtBeneficiaireRib" promptText="Ex: TN59 1234 5678 9012 3456 7890" styleClass="nx-input" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Motif -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Motif" styleClass="nx-label"/>
+                        <TextArea fx:id="txtMotif" promptText="Motif du virement..." styleClass="nx-textarea" prefRowCount="2"/>
+                    </VBox>
+
+                    <!-- Date Exécution -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Date d'Exécution" styleClass="nx-label, nx-label-required"/>
+                        <HBox styleClass="nx-input-wrapper">
+                            <SVGPath content="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" styleClass="nx-input-icon"/>
+                            <DatePicker fx:id="dpDateExecution" styleClass="nx-datepicker" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Status -->
+                    <VBox styleClass="nx-form-group" spacing="8">
+                        <Label text="Statut" styleClass="nx-label, nx-label-required"/>
+                        <ComboBox fx:id="cmbStatus" promptText="Sélectionner un statut" styleClass="nx-select" maxWidth="Infinity">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="En cours"/>
+                                    <String fx:value="Effectuée"/>
+                                    <String fx:value="Annulée"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <HBox styleClass="nx-card-footer" spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Annuler" styleClass="nx-btn, nx-btn-outline" onAction="#handleAnnuler"/>
+                <Button text="Supprimer" styleClass="nx-btn, nx-btn-danger" onAction="#handleSupprimer"/>
+                <Button fx:id="btnAjouter" text="Ajouter" styleClass="nx-btn, nx-btn-primary" onAction="#handleAjouter"/>
+            </HBox>
+        </VBox>
+
+        <!-- TABLE SECTION -->
+        <VBox styleClass="nx-card" HBox.hgrow="ALWAYS" spacing="0">
+            <HBox styleClass="nx-card-header" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Liste des Virements" styleClass="nx-card-title"/>
+                    <Label text="Historique des virements" styleClass="nx-card-subtitle"/>
+                </VBox>
+                <HBox styleClass="nx-table-search" alignment="CENTER_LEFT" spacing="8">
+                    <SVGPath content="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" styleClass="nx-search-icon-sm"/>
+                    <TextField fx:id="txtRecherche" promptText="Rechercher..." styleClass="nx-search-input-sm" prefWidth="200"/>
+                </HBox>
+                <MenuButton text="Trier" styleClass="nx-btn, nx-btn-outline-sm">
+                    <items>
+                        <MenuItem text="Par Date" onAction="#trierParDate"/>
+                        <MenuItem text="Par Montant" onAction="#trierParMontant"/>
+                        <MenuItem text="Par Statut" onAction="#trierParStatut"/>
+                    </items>
+                </MenuButton>
+                <Button text="Export PDF" styleClass="nx-btn, nx-btn-secondary-sm" onAction="#exporterPDF"/>
+            </HBox>
+
+            <VBox styleClass="nx-table-container" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tableVirements" styleClass="nx-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCompteDestination" text="Destination" prefWidth="110"/>
+                        <TableColumn fx:id="colMontant" text="Montant" prefWidth="100"/>
+                        <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                        <TableColumn fx:id="colFrais" text="Frais" prefWidth="80"/>
+                        <TableColumn fx:id="colBeneficiaire" text="Bénéficiaire" prefWidth="130"/>
+                        <TableColumn fx:id="colRib" text="RIB" prefWidth="150"/>
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+                        <TableColumn fx:id="colStatus" text="Statut" prefWidth="100"/>
+                        <TableColumn fx:id="colActions" text="Actions" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <HBox styleClass="nx-card-footer, nx-table-footer" alignment="CENTER" spacing="16">
+                <Label fx:id="lblTableInfo" text="Affichage de 0 entrées" styleClass="nx-table-info"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Envoyer SMS" styleClass="nx-btn, nx-btn-gold" onAction="#envoyerSMS"/>
+                <HBox styleClass="nx-pagination" spacing="4">
+                    <Button text="1" styleClass="nx-page-btn, nx-page-btn-active"/>
+                    <Button text="2" styleClass="nx-page-btn"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>
